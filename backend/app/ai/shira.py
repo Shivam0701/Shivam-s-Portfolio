@@ -6,6 +6,7 @@ import logging
 import re
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
+from datetime import date
 
 from .language import ENGLISH_INSTRUCTION, HINGLISH_INSTRUCTION, reply
 from .providers import get_llm
@@ -36,7 +37,10 @@ Rules you must always follow:
 9. Never mention a technology, tool, cloud platform, company, title or number that does not appear in <context>.
    If he has a related certification or project but no work experience with it, say exactly that.
 10. Keep every fact paired exactly as in <context>: the right institution with the right degree, the right company with
-   the right role and dates. If something is named in the question and appears in <context>, describe it."""
+   the right role and dates. If something is named in the question and appears in <context>, describe it.
+11. Use the right tense against today's date. A course, job or project whose period ended before today, or that is
+   marked "completed" or "Graduated", is finished: say he completed or graduated, never that he is still studying or
+   plans to graduate. Only something marked "Present", "ongoing" or "in progress" is current."""
 
 GREETING_RE = re.compile(
     r"^\s*(hi+|hello|hey|hiya|namaste|namaskar|good (morning|afternoon|evening)|yo|greetings|hello ji|hi ji"
@@ -101,7 +105,8 @@ def plan_answer(question: str, hits: list[Hit], lang: str = "en", profile_only: 
 def build_messages(question: str, hits: list[Hit], history: list[dict], lang: str = "en") -> list[dict]:
     context = "\n\n".join(f"[{i + 1}] {h.title}\n{h.text}" for i, h in enumerate(hits))
     language = HINGLISH_INSTRUCTION if lang == "hinglish" else ENGLISH_INSTRUCTION
-    msgs = [{"role": "system", "content": SYSTEM_PROMPT + language + f"\n\n<context>\n{context}\n</context>"}]
+    today = f"\n\nToday's date is {date.today():%d %B %Y}."
+    msgs = [{"role": "system", "content": SYSTEM_PROMPT + language + today + f"\n\n<context>\n{context}\n</context>"}]
     for turn in history[-6:]:
         msgs.append({"role": turn["role"], "content": turn["content"][:1200]})
     msgs.append({"role": "user", "content": question})

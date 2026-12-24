@@ -8,7 +8,9 @@ import math
 import re
 import threading
 from dataclasses import dataclass
+from datetime import date
 
+from ..config import get_settings
 from ..content import get_content
 from ..store import get_store
 from .language import lexicon
@@ -26,6 +28,24 @@ class Hit:
 
 
 # ── Chunk construction ───────────────────────────────────────
+
+
+_MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def period_state(period: str, today: date | None = None) -> str:
+    """'completed' when a period like 'Aug 2022 – Jul 2026' ended before today, 'ongoing' for '… – Present'."""
+    end = re.split(r"\s[–—-]\s|\s(?:to|until)\s", period or "")[-1].strip().lower()
+    if not end or end == (period or "").strip().lower() and "present" not in end:
+        return ""
+    if end.startswith(("present", "now", "current", "ongoing")):
+        return "ongoing"
+    m = re.search(r"(?:([a-z]{3})[a-z]*\.?\s+)?((?:19|20)\d{2})", end)
+    if not m:
+        return ""
+    year, month = int(m.group(2)), _MONTHS.get(m.group(1) or "", 12)
+    today = today or date.today()
+    return "completed" if (year, month) < (today.year, today.month) else "ongoing"
 
 
 def content_chunks(c: dict) -> list[tuple[str, str, str]]:
@@ -59,11 +79,12 @@ def content_chunks(c: dict) -> list[tuple[str, str, str]]:
         out.append((f"project:{pr['id']}", f"Project: {pr['title']}", body))
     out.append(("projects:list", "Projects overview", "Shivam's portfolio projects: " + ", ".join(pr["title"] for pr in c["projects"]) + "."))
     for ed in c["education"]:
+        state = period_state(ed["period"])
         out.append(
             (
                 f"edu:{ed['id']}",
                 f"Education: {ed['degree']}",
-                f"{ed['degree']} at {ed['institution']}, {ed['location']} ({ed['period']})."
+                f"{ed['degree']} at {ed['institution']}, {ed['location']} ({ed['period']}{', ' + state if state else ''})."
                 + (f" Score: {ed['score']}." if ed.get("score") else "")
                 + (f" {' '.join(ed['details'])}" if ed["details"] else ""),
             )
@@ -130,7 +151,9 @@ def rebuild_index() -> int:
 
 
 def ensure_index() -> None:
-    if get_store().chunk_counts()[0] == 0:
+    """Build the index on startup. Without embeddings a rebuild is cheap, so always do it: the chunk text
+    depends on the code (wording, "completed"/"ongoing" markers) and would otherwise stay stale in the DB."""
+    if get_store().chunk_counts()[0] == 0 or not get_settings().embedding_model:
         rebuild_index()
 
 

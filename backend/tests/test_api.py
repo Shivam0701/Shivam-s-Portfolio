@@ -237,3 +237,15 @@ def test_unknown_personal_and_off_topic_questions(client):
     assert meta["mode"] == "refusal" and text.startswith("I don't have verified information")
     meta, text = chat_lang(client, "What is his educational background?")
     assert meta["mode"] == "fallback" and "Lovely Professional University" in text
+
+
+def test_period_state_marks_finished_and_current_periods():
+    from datetime import date
+
+    from app.ai.retrieval import period_state
+
+    today = date(2026, 12, 24)
+    assert period_state("Aug 2022 – Jul 2026", today) == "completed"
+    assert period_state("Sep 2026 – Present", today) == "ongoing"
+    assert period_state("Aug 2026 – Mar 2027", today) == "ongoing"
+    assert period_state("2024", today) == ""
