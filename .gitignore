@@ -1,0 +1,53 @@
+# ── Secrets: never commit ─────────────────────
+.env
+.env.*
+!.env.example
+*.local.txt
+*.pem
+*.key
+*.p12
+*.pfx
+# Google / cloud credential downloads
+client_secret*.json
+credentials*.json
+service-account*.json
+*-service-account.json
+
+# ── Node / frontend ───────────────────────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+*.tsbuildinfo
+
+# ── Python / backend ──────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local SQLite database and voice models
+backend/data/*.db
+backend/data/*.db-*
+backend/models/
+*.onnx
+*.onnx.json
+
+# ── Editors / OS ──────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Personal cheat sheet (contains the local admin password)
+COMMANDS.md

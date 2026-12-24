@@ -1,0 +1,5 @@
+# Optional self-hosted voice. Install only on a server with enough CPU/RAM:
+#   pip install -r requirements-voice.txt
+# Then set WHISPER_MODEL and/or PIPER_MODEL_PATH (see .env.example).
+faster-whisper>=1.0
+piper-tts>=1.2

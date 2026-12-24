@@ -1,0 +1,80 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — "Night Shift" system
+   A dark control-room palette: graphite surfaces, one warm signal
+   colour (sodium amber) for interaction, one cool colour (glacier)
+   reserved for SHIRA. Everything else is neutral.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --ink-0: #07080a;
+  --ink-1: #0c0d10;
+  --ink-2: #121418;
+  --ink-3: #1a1d22;
+  --ink-4: #25292f;
+  --line: rgba(232, 226, 214, 0.1);
+  --line-strong: rgba(232, 226, 214, 0.22);
+
+  /* Text */
+  --paper: #ece7dc;
+  --paper-dim: #b4aea3;
+  --paper-mute: #7d786f;
+
+  /* Signal colours */
+  --amber: #e9a650;
+  --amber-soft: rgba(233, 166, 80, 0.14);
+  --amber-line: rgba(233, 166, 80, 0.45);
+  --glacier: #a9dcf5;
+  --glacier-soft: rgba(169, 220, 245, 0.12);
+  --ok: #8fcf9a;
+  --warn: #e6c068;
+
+  /* Type */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --step--2: clamp(0.7rem, 0.68rem + 0.1vw, 0.76rem);
+  --step--1: clamp(0.8rem, 0.78rem + 0.12vw, 0.88rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.9rem);
+  --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.9rem);
+  --step-4: clamp(2.6rem, 2rem + 3vw, 4.8rem);
+  --step-5: clamp(3.2rem, 2.2rem + 5vw, 7.2rem);
+
+  /* Space */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 22px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+
+  --shadow-panel: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  --z-world: 0;
+  --z-hud: 10;
+  --z-panel: 20;
+  --z-shira: 30;
+  --z-toast: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}

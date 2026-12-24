@@ -1,0 +1,47 @@
+# Render Blueprint for the API (https://render.com/docs/blueprint-spec).
+# The frontend is deployed separately (Vercel / Netlify / Cloudflare Pages) — see docs/DEPLOYMENT.md.
+# Values marked sync: false are entered in the Render dashboard; they are never stored in this file.
+services:
+  - type: web
+    name: shivam-portfolio-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string (mongodb+srv://…)
+      - key: MONGODB_DB
+        value: portfolio
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://shivamraj.dev,https://www.shivamraj.dev
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false # 12+ characters
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false # optional: Google sign-in for the admin
+      - key: ADMIN_EMAILS
+        sync: false # optional: Google accounts allowed into the admin
+      - key: LLM_PROVIDER
+        value: openai_compatible
+      - key: LLM_BASE_URL
+        sync: false # your self-hosted OpenAI-compatible endpoint, e.g. https://llm.yourdomain.com/v1
+      - key: LLM_MODEL
+        value: qwen2.5:3b-instruct
+      - key: LLM_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        sync: false # e.g. nomic-embed-text (optional)
+      - key: EMBEDDING_BASE_URL
+        sync: false
+      - key: EMBEDDING_DIM
+        value: "768"

@@ -1,0 +1,250 @@
+{
+  "profile": {
+    "name": "Shivam Raj",
+    "headline": "Database Administrator · Data Engineering",
+    "tagline": "I keep production SQL Server environments healthy, recoverable and fast — and I build the tools that help me do it.",
+    "location": "New Delhi, India",
+    "summary": "Associate Database Administrator with hands-on experience supporting production Microsoft SQL Server environments, including SQL Server on Linux. My day-to-day work covers monitoring, backup and recovery, Log Shipping, SQL Server Agent automation, index maintenance and query optimization. I'm building my career toward database engineering and data engineering, and I also build software with Python, Java, React and FastAPI — including AI tools for DBA work.",
+    "availability": "Open to database engineering and data engineering opportunities."
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a Computer Science and Engineering graduate from Lovely Professional University (class of 2026), now working as an Associate Database Administrator.",
+      "Most of my working hours are spent close to production data: watching database health, checking that backups and restores actually work, maintaining indexes, investigating slow queries, and making sure SQL Server Agent jobs and alerts tell the team about problems before users notice them.",
+      "Outside the DBA console I like building things — full-stack web apps, n8n automation workflows, and an AI assistant designed around SQL Server administration. I'm steadily growing from administering databases toward engineering the data systems around them."
+    ],
+    "focus": [
+      "Production SQL Server administration",
+      "Backup, recovery and high availability",
+      "Monitoring, alerting and automation",
+      "Query and index performance",
+      "Growing into data engineering"
+    ]
+  },
+  "experience": [
+    {
+      "id": "associate-dba",
+      "role": "Associate Database Administrator",
+      "company": "Innthink Technology",
+      "period": "Sep 2026 – Present",
+      "current": true,
+      "summary": "Administering and monitoring production Microsoft SQL Server and Linux-based database environments for Massist, the company's core product.",
+      "highlights": [
+        "Administer and monitor production SQL Server and Linux-based database environments using SSMS to support uptime and reliability.",
+        "Built n8n automation workflows for database monitoring and configured alerts to flag issues proactively.",
+        "Perform index maintenance, fragmentation analysis and basic query optimization.",
+        "Monitor Always On Availability Groups and transactional/merge replication, troubleshooting issues with senior guidance.",
+        "Analyse blocking and deadlocks as part of performance monitoring.",
+        "Create and schedule SQL Server Agent jobs, configure alerts and operators, and write SQL queries and stored procedures for application and reporting needs."
+      ],
+      "tech": ["SQL Server", "SQL Server on Linux", "SSMS", "Always On AG", "Replication", "SQL Server Agent", "T-SQL", "n8n"]
+    },
+    {
+      "id": "dba-intern",
+      "role": "Database Administrator Intern",
+      "company": "Techybex",
+      "period": "Apr 2026 – Sep 2026",
+      "current": false,
+      "summary": "Supported SQL Server operations across backups, recovery, high availability and routine maintenance.",
+      "highlights": [
+        "Performed SQL Server backup, restore and recovery operations to protect data integrity and business continuity.",
+        "Configured and maintained Log Shipping and high-availability / disaster-recovery setups, along with routine database maintenance.",
+        "Monitored database performance, health, storage utilization and active sessions, and produced DBA reports for stakeholders.",
+        "Supported database migrations, upgrades and environment refreshes; performed index maintenance and query tuning."
+      ],
+      "tech": ["SQL Server", "Backup & Restore", "Log Shipping", "HA/DR", "Performance Monitoring", "MySQL", "Linux"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "dba",
+      "category": "Database Administration",
+      "items": ["SQL Server (MSSQL)", "SQL Server on Linux", "Backup & Recovery", "Log Shipping", "Always On Availability Groups", "Transactional & Merge Replication", "Performance Monitoring", "Index Maintenance", "Blocking & Deadlock Analysis", "SQL Server Agent", "T-SQL & Stored Procedures"]
+    },
+    {
+      "id": "databases",
+      "category": "Databases",
+      "items": ["SQL Server", "MySQL", "PostgreSQL", "MongoDB"]
+    },
+    {
+      "id": "programming",
+      "category": "Programming",
+      "items": ["Python", "Java", "C", "C++", "JavaScript", "PHP", "SQL"]
+    },
+    {
+      "id": "frontend",
+      "category": "Frontend",
+      "items": ["HTML", "CSS", "React"]
+    },
+    {
+      "id": "backend",
+      "category": "Backend",
+      "items": ["Node.js", "FastAPI", "Django", "REST APIs"]
+    },
+    {
+      "id": "ai",
+      "category": "AI & Automation",
+      "items": ["LLM API Integration", "RAG", "Prompt Engineering", "n8n Workflows"]
+    },
+    {
+      "id": "tools",
+      "category": "Tools & Platforms",
+      "items": ["Git & GitHub", "Linux (Ubuntu)", "SSMS", "Power BI"]
+    },
+    {
+      "id": "concepts",
+      "category": "Concepts",
+      "items": ["OOP", "Data Structures & Algorithms", "MVC", "Database Optimization", "Cyber Security Fundamentals"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "company-dba-ai",
+      "title": "Company DBA AI",
+      "tagline": "An AI assistant that speaks SQL Server.",
+      "description": "An AI-powered database assistant focused on SQL Server administration. It uses retrieval-augmented generation (RAG) to ground answers in a curated DBA knowledge base, runs on a locally hosted LLM, and is served through a FastAPI backend.",
+      "highlights": [
+        "RAG-based knowledge retrieval over DBA documentation and runbooks",
+        "Local LLM integration — no per-token cloud API required",
+        "SQL Server-focused assistance for day-to-day DBA questions",
+        "FastAPI backend"
+      ],
+      "tech": ["Python", "FastAPI", "RAG", "Local LLM", "SQL Server"],
+      "status": "in-progress",
+      "period": "",
+      "links": { "github": "", "live": "" }
+    },
+    {
+      "id": "shira-ot-tracker",
+      "title": "SHIRA OT Tracker",
+      "tagline": "Operational tracking with a modern interface.",
+      "description": "An operational tracking application with a modern React-based interface backed by a database for persistent records.",
+      "highlights": [
+        "React-based user interface",
+        "Database-backed records",
+        "Built for day-to-day operational tracking"
+      ],
+      "tech": ["React", "JavaScript", "Database"],
+      "status": "complete",
+      "period": "",
+      "links": { "github": "", "live": "" }
+    },
+    {
+      "id": "the-scape-theory",
+      "title": "The Scape Theory",
+      "tagline": "Project details coming soon.",
+      "description": "Full project details for The Scape Theory will be published here soon.",
+      "highlights": [],
+      "tech": [],
+      "status": "details-pending",
+      "period": "",
+      "links": { "github": "", "live": "" }
+    },
+    {
+      "id": "n8n-monitoring",
+      "title": "Automated Monitoring & Alert System",
+      "tagline": "Scheduled checks that email you before things break.",
+      "description": "An API-driven monitoring and alert automation built in n8n. A Schedule Trigger runs an HTTP Request node to fetch monitoring data, a JavaScript Code node processes the response, and a Gmail node sends automated email alerts.",
+      "highlights": [
+        "Schedule Trigger → HTTP Request → JavaScript Code → Gmail pipeline",
+        "Automated email alerts driven by monitoring data"
+      ],
+      "tech": ["n8n", "JavaScript", "REST API", "Gmail"],
+      "status": "complete",
+      "period": "Sep 2026 – Oct 2026",
+      "links": { "github": "", "live": "" }
+    },
+    {
+      "id": "doc-compare",
+      "title": "Document Comparison Web App",
+      "tagline": "Spot the difference between PDF, Word and text files.",
+      "description": "A Django web application that compares PDF, Word and plain-text files and highlights the differences between documents. Includes file upload, user login and a responsive UI built with Django Templates and Bootstrap.",
+      "highlights": [
+        "Difference highlighting across PDF, Word and text files",
+        "File upload and user login",
+        "Responsive UI with Django Templates and Bootstrap"
+      ],
+      "tech": ["Python", "Django", "Bootstrap"],
+      "status": "complete",
+      "period": "Jan 2026 – Feb 2026",
+      "links": { "github": "", "live": "" }
+    },
+    {
+      "id": "talkive",
+      "title": "Talkive — AI Emotional Companion",
+      "tagline": "A context-aware AI companion on the MERN stack.",
+      "description": "A full-stack AI platform built with the MERN stack and the OpenAI API, with Google OAuth authentication and rate limiting, deployed on Vercel. Uses prompt engineering and conversation state management for context-aware responses while keeping API usage efficient.",
+      "highlights": [
+        "Google OAuth authentication and rate limiting",
+        "Conversation state management for context-aware replies",
+        "Deployed on Vercel"
+      ],
+      "tech": ["MongoDB", "Express", "React", "Node.js", "OpenAI API", "Google OAuth"],
+      "status": "complete",
+      "period": "Oct 2025 – Nov 2025",
+      "links": { "github": "", "live": "" }
+    }
+  ],
+  "education": [
+    {
+      "id": "btech",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "institution": "Lovely Professional University",
+      "location": "Phagwara, Punjab",
+      "period": "Aug 2022 – Jul 2026",
+      "score": "CGPA 7.55 / 10",
+      "details": ["Graduated 2026"]
+    },
+    {
+      "id": "intermediate",
+      "degree": "Intermediate (Class XII)",
+      "institution": "S.L. Suri DAV Public School",
+      "location": "New Delhi",
+      "period": "Apr 2020 – Mar 2022",
+      "score": "76.4%",
+      "details": []
+    },
+    {
+      "id": "matriculation",
+      "degree": "Matriculation (Class X)",
+      "institution": "N.S. DAV Public School",
+      "location": "Sitamarhi, Bihar",
+      "period": "Apr 2018 – Mar 2020",
+      "score": "80.6%",
+      "details": []
+    }
+  ],
+  "certifications": [
+    { "id": "pwc", "title": "Cyber Security Risk & Regulatory Launchpad", "issuer": "PwC", "period": "Jan 2025 – Oct 2025", "url": "" },
+    { "id": "nptel-cloud", "title": "Cloud Computing", "issuer": "NPTEL", "period": "Jan 2025 – Jun 2025", "url": "" },
+    { "id": "linkedin-fullstack", "title": "Full-Stack Web Development", "issuer": "LinkedIn Learning", "period": "", "url": "" },
+    { "id": "bytexl-dsa", "title": "DSA & OOP", "issuer": "ByteXL", "period": "", "url": "" },
+    { "id": "coursera-pm", "title": "Project Management", "issuer": "Coursera", "period": "", "url": "" },
+    { "id": "udemy-cpp", "title": "Learning C++ Programming", "issuer": "Udemy", "period": "Jan 2024 – Mar 2024", "url": "" },
+    { "id": "udemy-dsa", "title": "Mastering DSA using C++", "issuer": "Udemy", "period": "May 2023 – Jul 2023", "url": "" }
+  ],
+  "contact": {
+    "email": "shivamraj.0110@gmail.com",
+    "phone": "",
+    "linkedin": "https://www.linkedin.com/in/shivam-raj-0701sr/",
+    "github": "https://github.com/Shivam0701",
+    "location": "New Delhi, India",
+    "note": "The fastest way to reach me is email or LinkedIn."
+  },
+  "resume": {
+    "fileName": "Shivam_Raj_Resume.pdf",
+    "staticPath": "/resume/Shivam_Raj_Resume.pdf",
+    "updated": "Dec 2026"
+  },
+  "shira": {
+    "greeting": "Hi, I'm SHIRA — Shivam's digital representative. Ask me about his experience, skills, projects or education.",
+    "suggestedQuestions": [
+      "What does Shivam do as an Associate DBA?",
+      "Which SQL Server high-availability features has he worked with?",
+      "Tell me about Company DBA AI.",
+      "What is his educational background?",
+      "Which certifications does he hold?"
+    ],
+    "knowledgeNotes": []
+  }
+}

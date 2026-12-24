@@ -1,0 +1,573 @@
+{
+  "_about": "Hinglish (Hindi written in Roman letters) support for SHIRA. 'markers' detect a Hinglish question; 'synonyms' map Hinglish words to the English words used in the portfolio content so retrieval still finds the right facts. Used by the backend and the website's offline mode.",
+  "markers": [
+    "hai",
+    "hain",
+    "h",
+    "hu",
+    "hoon",
+    "hun",
+    "tha",
+    "thi",
+    "the",
+    "ho",
+    "kya",
+    "kyaa",
+    "kaha",
+    "kahan",
+    "kaun",
+    "kon",
+    "kaunsi",
+    "konsi",
+    "kaunse",
+    "konse",
+    "kitna",
+    "kitne",
+    "kitni",
+    "kab",
+    "kaise",
+    "kese",
+    "kaisa",
+    "kyu",
+    "kyun",
+    "kyon",
+    "karta",
+    "karte",
+    "karti",
+    "krta",
+    "krte",
+    "krti",
+    "kar",
+    "kr",
+    "karo",
+    "kro",
+    "kiya",
+    "kia",
+    "kiye",
+    "kari",
+    "raha",
+    "rha",
+    "rahe",
+    "rhe",
+    "rahi",
+    "rhi",
+    "ka",
+    "ke",
+    "ko",
+    "se",
+    "mein",
+    "mai",
+    "par",
+    "pe",
+    "aur",
+    "bhi",
+    "v",
+    "ya",
+    "nahi",
+    "nahin",
+    "ni",
+    "nhi",
+    "haan",
+    "ha",
+    "kuch",
+    "sab",
+    "sabhi",
+    "wo",
+    "woh",
+    "vo",
+    "ye",
+    "yeh",
+    "unka",
+    "unki",
+    "unke",
+    "uska",
+    "uski",
+    "uske",
+    "iska",
+    "iski",
+    "apna",
+    "apni",
+    "aap",
+    "tum",
+    "mujhe",
+    "batao",
+    "btao",
+    "bata",
+    "bta",
+    "bataiye",
+    "btaiye",
+    "batana",
+    "padhai",
+    "padha",
+    "padhe",
+    "naukri",
+    "kaam",
+    "kam",
+    "jaanta",
+    "janta",
+    "jaante",
+    "aata",
+    "aati",
+    "ata",
+    "ati",
+    "banaya",
+    "bnaya",
+    "banaye",
+    "namaste",
+    "namaskar",
+    "shukriya",
+    "dhanyavad",
+    "dhanyawad",
+    "dhanyavaad",
+    "haal",
+    "chuka",
+    "chuki",
+    "accha",
+    "acha",
+    "theek",
+    "thik",
+    "yaar",
+    "bhai",
+    "ji",
+    "matlab",
+    "mtlb",
+    "abhi",
+    "pehle",
+    "phle",
+    "saal",
+    "baare",
+    "bare",
+    "liye",
+    "lie"
+  ],
+  "_overview": "A question made only of these words plus Shivam's name (or a misspelling of it) is a general 'who is Shivam' question; SHIRA then answers from the profile and career summary.",
+  "person_names": [
+    "shivam",
+    "raj"
+  ],
+  "person_refs": [
+    "who",
+    "whos",
+    "he",
+    "him",
+    "his",
+    "about",
+    "introduce",
+    "intro",
+    "introduction",
+    "background",
+    "profile",
+    "summary",
+    "overview",
+    "bio",
+    "describe",
+    "kaun",
+    "kon",
+    "baare",
+    "bare",
+    "parichay"
+  ],
+  "overview_words": [
+    "who",
+    "whos",
+    "s",
+    "is",
+    "the",
+    "a",
+    "an",
+    "of",
+    "he",
+    "him",
+    "his",
+    "about",
+    "tell",
+    "me",
+    "us",
+    "something",
+    "more",
+    "please",
+    "pls",
+    "can",
+    "could",
+    "you",
+    "give",
+    "what",
+    "does",
+    "do",
+    "know",
+    "introduce",
+    "intro",
+    "introduction",
+    "background",
+    "profile",
+    "summary",
+    "overview",
+    "bio",
+    "describe",
+    "brief",
+    "short",
+    "quick",
+    "person",
+    "guy",
+    "mr",
+    "kaun",
+    "kon",
+    "hai",
+    "h",
+    "hain",
+    "ho",
+    "baare",
+    "bare",
+    "mein",
+    "mai",
+    "batao",
+    "btao",
+    "bata",
+    "bta",
+    "bataiye",
+    "btaiye",
+    "unke",
+    "uske",
+    "unka",
+    "uska",
+    "ke",
+    "ka",
+    "ki",
+    "mujhe",
+    "yaar",
+    "ji",
+    "kya",
+    "karta",
+    "krta",
+    "karte",
+    "krte",
+    "parichay",
+    "thoda",
+    "do",
+    "bhai",
+    "bhaiya",
+    "bro",
+    "dude",
+    "sir",
+    "mam",
+    "madam",
+    "dost",
+    "yaar",
+    "ye",
+    "yeh",
+    "ya",
+    "this",
+    "that",
+    "kuch",
+    "kuchh",
+    "na",
+    "naa",
+    "toh",
+    "to",
+    "zara",
+    "jara",
+    "ek",
+    "hey",
+    "hi",
+    "hello",
+    "ok",
+    "okay",
+    "so",
+    "actually",
+    "basically",
+    "exactly",
+    "really",
+    "hmm",
+    "jaankari",
+    "info",
+    "information",
+    "detail",
+    "details",
+    "aap",
+    "app",
+    "hume",
+    "humein",
+    "hamein",
+    "is",
+    "kaunsa",
+    "konsa",
+    "sabse",
+    "pehle",
+    "tum",
+    "please",
+    "plz",
+    "pls",
+    "zra",
+    "kon",
+    "bataoge",
+    "bataogi",
+    "btaoge",
+    "btaogi",
+    "samjhao",
+    "explain"
+  ],
+  "ambiguous": [
+    "me",
+    "main",
+    "the",
+    "ha",
+    "kam",
+    "par",
+    "pe",
+    "ho",
+    "ya",
+    "v",
+    "h",
+    "se"
+  ],
+  "synonyms": {
+    "kaam": [
+      "work",
+      "experience",
+      "role"
+    ],
+    "naukri": [
+      "job",
+      "experience",
+      "role"
+    ],
+    "job": [
+      "experience",
+      "role"
+    ],
+    "kampani": [
+      "company",
+      "experience"
+    ],
+    "company": [
+      "experience"
+    ],
+    "padhai": [
+      "education",
+      "degree",
+      "university"
+    ],
+    "padha": [
+      "education",
+      "studied",
+      "university"
+    ],
+    "padhe": [
+      "education",
+      "university"
+    ],
+    "college": [
+      "university",
+      "education"
+    ],
+    "school": [
+      "education",
+      "intermediate",
+      "matriculation"
+    ],
+    "degree": [
+      "education"
+    ],
+    "marks": [
+      "cgpa",
+      "score"
+    ],
+    "number": [
+      "cgpa",
+      "score"
+    ],
+    "percentage": [
+      "score"
+    ],
+    "aata": [
+      "skills"
+    ],
+    "aati": [
+      "skills"
+    ],
+    "ata": [
+      "skills"
+    ],
+    "ati": [
+      "skills"
+    ],
+    "jaanta": [
+      "skills"
+    ],
+    "janta": [
+      "skills"
+    ],
+    "jaante": [
+      "skills"
+    ],
+    "skill": [
+      "skills"
+    ],
+    "banaya": [
+      "project",
+      "built"
+    ],
+    "bnaya": [
+      "project",
+      "built"
+    ],
+    "banaye": [
+      "projects",
+      "built"
+    ],
+    "project": [
+      "projects"
+    ],
+    "anubhav": [
+      "experience"
+    ],
+    "saal": [
+      "experience",
+      "period"
+    ],
+    "abhi": [
+      "current",
+      "present"
+    ],
+    "pehle": [
+      "intern",
+      "previous"
+    ],
+    "phle": [
+      "intern",
+      "previous"
+    ],
+    "rehta": [
+      "location",
+      "based"
+    ],
+    "rehte": [
+      "location",
+      "based"
+    ],
+    "sampark": [
+      "contact",
+      "email"
+    ],
+    "contact": [
+      "email",
+      "linkedin"
+    ],
+    "certificate": [
+      "certifications"
+    ],
+    "certificates": [
+      "certifications"
+    ]
+  },
+  "replies": {
+    "greeting": "Namaste! Main SHIRA hoon, Shivam ki digital representative. Aap mujhse unke database administration ke kaam, skills, projects ya education ke baare me pooch sakte hain.",
+    "thanks": "Koi baat nahi! Shivam ke baare me aur kuch jaanna ho to poochiye.",
+    "identity": "Main SHIRA hoon, ek AI assistant jo is site pe Shivam Raj ko represent karti hoon. Main sirf unki verified jaankari se jawab deti hoon, aur jo nahi pata wo saaf bata deti hoon.",
+    "refusal": "Main sirf Shivam ke background ke baare me madad kar sakti hoon: unka experience, skills, projects, education aur certifications. Is baare me mere paas verified jaankari nahi hai, isliye main guess nahi karungi.",
+    "fallback": "Abhi mera language model available nahi hai, isliye Shivam ki verified profile me jo likha hai wahi bata rahi hoon:",
+    "noinfo": "Iske baare me mere paas verified jaankari nahi hai. Aap Shivam se directly contact kar sakte hain."
+  },
+  "_topics": "Question patterns (regular expressions, matched on the lower-cased question) and the content sections they point to. Sections: profile, about, exp, skills, project, edu, certs, contact. Used by the backend and the website's offline mode.",
+  "topics": [
+    {
+      "name": "education",
+      "pattern": "educat|stud(y|ied|ies)|college|universit|school|degree|qualif|academ|cgpa|\\bgpa|grade|marks|percent|graduat|b\\.?\\s?tech|engineering|padh|10th|12th|class (x|xii|10|12)|matric|intermediate|\\bboard",
+      "sections": [
+        "edu"
+      ]
+    },
+    {
+      "name": "experience",
+      "pattern": "\\bwork|\\bjob|employ|compan|\\brole|position|experien|career|intern|responsib|dut(y|ies)|kaam|\\bkam\\b|naukri|office|innthink|techybex|what does (he|shivam) do|current(ly)?|years|anubhav|\\bdba\\b|database admin",
+      "sections": [
+        "exp"
+      ]
+    },
+    {
+      "name": "skills",
+      "pattern": "skill|databas|tech|stack|language|tool|framework|\\bknow|aata|aati|\\bata\\b|\\bati\\b|jaan|janta|expert|proficien|good at|familiar|\\bsql|python|java|react|mongo|postgres|mysql|linux|power ?bi|git|node|fastapi|django|php|html|css|c\\+\\+|\\bai\\b|rag|llm|n8n|oop|dsa",
+      "sections": [
+        "skills"
+      ]
+    },
+    {
+      "name": "dba",
+      "pattern": "backup|restore|recover|always ?on|availability group|\\bha\\b|high availab|replicat|index|fragment|perform|tuning|optimi|deadlock|blocking|monitor|agent job|uptime|log shipping|disaster",
+      "sections": [
+        "exp",
+        "skills"
+      ]
+    },
+    {
+      "name": "projects",
+      "pattern": "project|built|\\bbuild|\\bmade|creat|develop|banaya|bnaya|banaye|\\bapp\\b|application|portfolio|github|talkive|shira|tracker|scape|monitoring|document comparison",
+      "sections": [
+        "project"
+      ]
+    },
+    {
+      "name": "certifications",
+      "pattern": "certif|course|training|\\blearn|pwc|workshop",
+      "sections": [
+        "certs"
+      ]
+    },
+    {
+      "name": "contact",
+      "pattern": "contact|e-?mail|\\bmail|phone|number|mobile|\\bcall|linkedin|github|reach|connect|sampark|message|resume|\\bcv\\b",
+      "sections": [
+        "contact"
+      ]
+    },
+    {
+      "name": "location",
+      "pattern": "\\blive|based|location|\\bcity|where is (he|shivam)|where.*\\bfrom\\b|hometown|rehta|rehte|\\bghar|kaha se|kahan se|delhi|india|relocat",
+      "sections": [
+        "profile"
+      ]
+    },
+    {
+      "name": "availability",
+      "pattern": "open to|available|availability|\\bhire|hiring|opportunit|looking for|freelanc|join|notice",
+      "sections": [
+        "profile",
+        "contact"
+      ]
+    },
+    {
+      "name": "goals",
+      "pattern": "goal|\\baim|plan|future|focus|aspir|passion|interest|motivat|want to|ambition|strength|why should|about (him|shivam)|summary|introduce",
+      "sections": [
+        "about",
+        "profile"
+      ]
+    }
+  ],
+  "person_pronouns": [
+    "he",
+    "him",
+    "his",
+    "himself",
+    "unka",
+    "unki",
+    "unke",
+    "uska",
+    "uski",
+    "uske",
+    "usne",
+    "unhone",
+    "usko",
+    "unko",
+    "woh",
+    "wo",
+    "vo",
+    "inka",
+    "inki",
+    "iska",
+    "iski",
+    "ise",
+    "inhe",
+    "use"
+  ]
+}
