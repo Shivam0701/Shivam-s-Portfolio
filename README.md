@@ -7,9 +7,11 @@ assistant that answers questions about Shivam's background using only verified p
   project portals, an education archive, a certification wall, a resume press and a contact beacon.
 - **Classic view** — the same content as a fast, accessible single page. It is used automatically when WebGL is unavailable,
   and visitors can switch to it at any time. Low-graphics mode, reduced-motion support and touch navigation are built in.
-- **SHIRA** — text and voice chat, a procedurally sculpted crystal head with blinking, gaze, head motion,
-  listening/thinking/speaking states and lip-sync. Retrieval-augmented answers come from a self-hosted LLM (any
-  OpenAI-compatible server: Ollama, vLLM, llama.cpp). When the model is down, SHIRA quotes verified facts instead of guessing.
+- **SHIRA** — text and voice chat, a procedurally sculpted crystal head with blinking, gaze, head motion, facial expressions
+  (smile, raised and furrowed eyebrows), listening/thinking/speaking states and lip-sync. Answers are retrieval-augmented: SHIRA finds
+  the relevant verified facts and a language model phrases the reply. Any OpenAI-compatible endpoint works; this setup uses
+  Groq's hosted API (`openai/gpt-oss-20b`), and a local Ollama model is an alternative. When the model is down, SHIRA quotes verified
+  facts instead of guessing.
 - **Accent and language**: visitors pick an Indian, American or British voice and get replies in English or Hinglish
   (Hindi in Roman letters). Auto mode replies in whatever language the question was written in.
 - **Admin dashboard** at `/admin` — edit every section, upload the resume PDF, manage SHIRA's knowledge base, and see chat analytics.
@@ -50,7 +52,7 @@ The backend and the website both read it. `.env` is git-ignored, so your keys ne
 
 ## Run locally (Windows / PowerShell)
 
-Requirements: Node.js 20+ (tested with 24), Python 3.11+ (tested with 3.12). Optional: [Ollama](https://ollama.com) for SHIRA's model.
+Requirements: Node.js 20+ (tested with 24), Python 3.11+ (tested with 3.12). Optional: a free [Groq](https://console.groq.com) API key for SHIRA's model.
 
 **First time only**
 
@@ -79,13 +81,19 @@ The site also works without the backend: it falls back to the seed file and SHIR
 
 **Model for SHIRA (optional but recommended)**
 
-```powershell
-ollama pull qwen2.5:3b-instruct
-ollama pull nomic-embed-text        # optional: semantic search; then set EMBEDDING_MODEL=nomic-embed-text
+Groq (hosted, free plan): create an API key at https://console.groq.com → *API Keys*, then set in `.env`:
+
+```
+LLM_PROVIDER=openai_compatible
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-20b
+LLM_API_KEY=<your Groq key>
 ```
 
-Any other Ollama chat model works: set `LLM_MODEL` in `.env` (for example `llama3.2:3b`).
-Without a model SHIRA still works and answers by quoting verified facts.
+The free plan has daily and per-minute limits (shown in your Groq console). When a limit is reached, SHIRA falls back to quoting
+verified facts until it resets. To run a model on your own machine instead, install [Ollama](https://ollama.com), run
+`ollama pull llama3.2:3b` and point `LLM_BASE_URL` at `http://localhost:11434/v1` with that model name.
+Without any model SHIRA still works and answers by quoting verified facts.
 
 **Google sign-in for the admin (optional)**
 
@@ -106,7 +114,7 @@ cd ..\frontend; npm run build; npm run preview            # http://localhost:417
 ## Editing content
 
 - **Day to day:** sign in at `/admin`. Changes are validated on the server, saved to the database and re-indexed for SHIRA immediately.
-- **Defaults:** `shared/content.seed.json` is the initial content and the offline fallback. `python scripts/init_db.py --reseed` overwrites the database with it.
+- **Defaults:** `shared/content.seed.json` is the initial content and the offline fallback. `cd backend; .\.venv\Scripts\python scripts\init_db.py --reseed` overwrites the database with it.
 - **Resume:** upload a PDF in *Admin → Resume file*. Until one is uploaded, the site serves `frontend/public/resume/Shivam_Raj_Resume.pdf`.
 
 ## Push to GitHub
@@ -124,7 +132,7 @@ Before pushing, run `git status` and confirm `.env` and `*.db` files are not lis
 ## Deploy
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): frontend on Vercel/Netlify, API on Render/Railway/Fly (Docker), database on MongoDB Atlas,
-the model on a self-hosted inference server, plus domains and HTTPS.
+the model through Groq's API (or a self-hosted server), plus domains and HTTPS.
 
 ## Keyboard and easter eggs
 

@@ -1,5 +1,6 @@
 # Handover notes
 
+- 2026-12-24 — [README and deployment guide describe Groq](2026-12-24-docs-groq-update.md)
 - 2026-12-23 — [SHIRA facial expressions: smile and eyebrows](2026-12-23-shira-expressions.md)
 - 2026-12-23 — [SHIRA answers questions however they are worded](2026-12-23-shira-robust-retrieval.md)
 - 2026-12-23 — [SHIRA answers "who is Shivam" and misspelled names](2026-12-23-shira-who-is-shivam.md)

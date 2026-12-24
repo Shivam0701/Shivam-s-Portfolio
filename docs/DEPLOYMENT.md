@@ -7,14 +7,14 @@ The production setup has four independent parts. Each can be swapped out.
 | Frontend (static) | Vercel | Netlify, Cloudflare Pages |
 | API (FastAPI, Docker) | Render | Railway, Fly.io, any VPS |
 | Database | MongoDB Atlas | Self-hosted MongoDB; or PostgreSQL + pgvector via `DATABASE_URL` |
-| SHIRA's model | Self-hosted Ollama or vLLM on a VPS/GPU server | llama.cpp server, any OpenAI-compatible endpoint |
+| SHIRA's model | Groq API (hosted, free plan) | Self-hosted Ollama or vLLM, any OpenAI-compatible endpoint |
 
 ```
 browser ──HTTPS──> frontend (CDN, static)
    │
    └──HTTPS──> api.yourdomain.com (FastAPI) ──TLS──> MongoDB Atlas
                          │
-                         └──HTTPS + API key──> llm.yourdomain.com (Ollama / vLLM)
+                         └──HTTPS + API key──> api.groq.com (or your own model server)
 ```
 
 Nothing in production points at `localhost`: the frontend calls `VITE_API_URL`, and the API calls `LLM_BASE_URL` and `MONGODB_URI`.
@@ -45,11 +45,24 @@ Collections: `content_sections`, `knowledge_docs`, `knowledge_chunks`, `chat_eve
 Content is stored as validated documents, so there are no migrations to run.
 SHIRA's semantic search compares embeddings in the API process. The knowledge base is small, so no Atlas Vector Search index is needed.
 
-## 2. Model server for SHIRA
+## 2. Model for SHIRA
 
 SHIRA needs an OpenAI-compatible `/v1/chat/completions` endpoint (and optionally `/v1/embeddings`).
 
-**Hosting requirements (approximate):**
+**Recommended: Groq (hosted, no server to run).** Create an API key at https://console.groq.com → *API Keys* and set these on the API host:
+
+| Variable | Value |
+|---|---|
+| `LLM_PROVIDER` | `openai_compatible` |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
+| `LLM_MODEL` | `openai/gpt-oss-20b` |
+| `LLM_API_KEY` | your Groq key |
+
+The free plan has daily request and per-minute token limits; check the current numbers in the Groq console. When a limit is hit,
+SHIRA quotes verified facts until it resets. Groq has no embeddings endpoint, so leave the `EMBEDDING_*` settings empty: SHIRA uses
+keyword retrieval, which is enough for this knowledge base.
+
+**Alternative: run your own model server.** Approximate hosting requirements:
 
 | Model | Memory | Hardware | Speed |
 |---|---|---|---|
@@ -59,7 +72,7 @@ SHIRA needs an OpenAI-compatible `/v1/chat/completions` endpoint (and optionally
 | Whisper `small` int8 (optional, STT) | ~1 GB | CPU (or GPU) | roughly real time on 4 vCPU |
 | Piper voice (optional, TTS) | ~0.1 GB | CPU | faster than real time |
 
-**Option A: Ollama on a VPS** (for example a 4 vCPU / 8 GB Linux VM)
+**Ollama on a VPS** (for example a 4 vCPU / 8 GB Linux VM)
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
@@ -84,7 +97,7 @@ Start Caddy with `LLM_API_KEY` set to a long random string (`openssl rand -hex 3
 Then set these on the API host: `LLM_BASE_URL=https://llm.yourdomain.com/v1`, `LLM_API_KEY=<same string>`.
 For embeddings, set `EMBEDDING_BASE_URL` to the same URL and `EMBEDDING_API_KEY` to the same key.
 
-**Option B: vLLM on a GPU machine.** Run `vllm serve Qwen/Qwen2.5-7B-Instruct --api-key <key>` and set `LLM_BASE_URL=https://…/v1`
+**vLLM on a GPU machine.** Run `vllm serve Qwen/Qwen2.5-7B-Instruct --api-key <key>` and set `LLM_BASE_URL=https://…/v1`
 and `LLM_MODEL=Qwen/Qwen2.5-7B-Instruct`.
 
 **Without a model server.** Set `LLM_PROVIDER=none`. SHIRA then answers by quoting the most relevant verified facts.
@@ -158,7 +171,7 @@ Without these, visitors' browsers handle speech recognition and synthesis. That 
 - [ ] `ENVIRONMENT=production`, a strong `JWT_SECRET` (40+ characters) and an `ADMIN_PASSWORD` of 12+ characters, set only in the host's environment variables.
 - [ ] If Google sign-in is on, `ADMIN_EMAILS` lists only your own account(s).
 - [ ] `CORS_ORIGINS` lists only your domains.
-- [ ] The model endpoint is behind HTTPS and an API key. Ollama is never exposed directly.
+- [ ] The model API key (Groq or your own server's) is set only in the host's environment variables. A self-hosted Ollama is never exposed directly.
 - [ ] `VITE_*` variables contain no secrets (they are public).
 - [ ] The MongoDB user has a strong password and only read/write access; Atlas network access is as narrow as your host allows.
 - [ ] No `client_secret*.json` or other credential download is inside the project folder.

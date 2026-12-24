@@ -51,3 +51,6 @@ desktop.ini
 
 # Personal cheat sheet (contains the local admin password)
 COMMANDS.md
+
+# Claude Code local preview config
+.claude/

@@ -19,14 +19,14 @@ Saara content ek **Admin panel** se badla ja sakta hai, code chhune ki zarurat n
 │  Website        │ ───▶ │  Backend (API)   │ ───▶ │  MongoDB     │
 │  (frontend)     │      │  FastAPI/Python  │      │  (database)  │
 │  3D + Admin     │      │                  │ ───▶ │  AI model    │
-└─────────────────┘      └──────────────────┘      │  (Ollama)    │
+└─────────────────┘      └──────────────────┘      │  (Groq API)  │
                                                    └──────────────┘
 ```
 
 - **Website (frontend):** jo dikhta hai. 3D world, SHIRA ka chehra, admin panel.
 - **Backend (API):** beech ka dimaag. Content deta hai, login check karta hai, SHIRA ke jawab banata hai.
 - **MongoDB:** saara data yahan save hota hai: content, resume, SHIRA ka knowledge, chat stats.
-- **AI model (Ollama):** SHIRA ke jawab likhta hai.
+- **AI model (Groq API):** SHIRA ke jawab likhta hai. Facts hamesha tumhare data se aate hain, model sirf unhe achhe se bolta hai.
 
 Backend band ho to bhi website chalti hai: wo `shared/content.seed.json` se content dikhati hai.
 
@@ -43,7 +43,7 @@ Backend band ho to bhi website chalti hai: wo `shared/content.seed.json` se cont
 | Styling | Custom CSS (Tailwind nahi) | Design |
 | Backend | Python FastAPI | API |
 | Database | MongoDB (local me SQLite) | Data save |
-| AI | Ollama + Qwen/Llama model | SHIRA ke jawab |
+| AI | Groq API, model `openai/gpt-oss-20b` (free plan) | SHIRA ke jawab |
 | Login | Username/password + Google Sign-in, JWT | Admin security |
 
 ---
@@ -93,7 +93,7 @@ Band karna ho to dono terminal me `Ctrl+C`.
 | `MONGODB_URI` | MongoDB Atlas ka connection string (khali = local SQLite) |
 | `GOOGLE_CLIENT_ID` | Google login ke liye (optional) |
 | `ADMIN_EMAILS` | Kaunsi Gmail IDs admin me ja sakti hain |
-| `LLM_MODEL` | SHIRA ka model, jaise `qwen2.5:3b-instruct` |
+| `LLM_MODEL` | SHIRA ka model, abhi `openai/gpt-oss-20b` (Groq) |
 
 `.env` badalne ke baad **backend restart** karna zaroori hai.
 
@@ -131,7 +131,7 @@ Dhyan rahe:
   - **Chrome** me Hindi voice milti hai, wo bhi Indian accent me bolti hai.
   - Windows me add karna ho: Settings → Time & language → Speech → *Add voices* → **English (India)**.
 - Hinglish ke words `shared/hinglish.json` me hain. Koi naya Hinglish word samajh na aaye to wahan add kar sakte ho.
-- Qwen model Hinglish me Llama se better hai.
+- Groq ka free plan roz ki limit ke saath aata hai. Limit khatam hone pe SHIRA profile ke facts se jawab deti rehti hai.
 
 ---
 
@@ -148,7 +148,7 @@ Detail me: `docs/DEPLOYMENT.md`
 ## Problem aaye to
 - **"Port already in use":** server pehle se chal raha hai. Purana band karo ya seedha browser kholo.
 - **Admin login fail:** `.env` me username/password check karo, phir backend restart karo.
-- **SHIRA "offline" ya sirf facts bata rahi hai:** Ollama chalu hai ya nahi dekho (`ollama list`).
+- **SHIRA "offline" ya sirf facts bata rahi hai:** `.env` me `LLM_API_KEY` (Groq key) sahi hai ya nahi dekho, aur Groq console me aaj ki limit khatam to nahi hui.
 - **Google button nahi dikh raha:** `GOOGLE_CLIENT_ID` aur `ADMIN_EMAILS` dono bharo, aur site `localhost:5173` pe kholo.
 - **3D slow hai:** upar **LO** button dabao (low graphics), ya **Classic** view use karo.
 
