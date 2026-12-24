@@ -40,9 +40,6 @@ class Settings(BaseSettings):
     admin_username: str = "admin"
     admin_password: str = ""  # plain password from .env / host env vars; change it there to change the login
     admin_password_hash: str = ""  # optional alternative: bcrypt hash (scripts/hash_password.py); used if set
-    # Google sign-in for the admin dashboard (optional): OAuth client ID + the Google accounts allowed in.
-    google_client_id: str = ""
-    admin_emails: str = ""  # comma separated, e.g. you@gmail.com
     jwt_secret: str = ""
     jwt_expire_minutes: int = 120
 
@@ -94,10 +91,6 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
-
-    @property
-    def admin_email_list(self) -> set[str]:
-        return {e.strip().lower() for e in self.admin_emails.split(",") if e.strip()}
 
     @property
     def is_postgres(self) -> bool:

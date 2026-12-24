@@ -45,7 +45,6 @@ The backend and the website both read it. `.env` is git-ignored, so your keys ne
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Your admin login. Whatever is here is the login; edit and restart the backend to change it. Production needs 12+ characters. |
 | `JWT_SECRET` | Any long random string (40+ characters) |
 | `MONGODB_URI` | MongoDB Atlas connection string. Leave empty to use a local SQLite file. |
-| `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS` | Optional Google sign-in for the admin: the OAuth client ID plus the Gmail addresses allowed in |
 | `CORS_ORIGINS` | Your website's address(es) |
 | `VITE_API_URL` | The live API address (leave empty locally) |
 | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | SHIRA's model server |
@@ -94,15 +93,6 @@ The free plan has daily and per-minute limits (shown in your Groq console). When
 verified facts until it resets. To run a model on your own machine instead, install [Ollama](https://ollama.com), run
 `ollama pull llama3.2:3b` and point `LLM_BASE_URL` at `http://localhost:11434/v1` with that model name.
 Without any model SHIRA still works and answers by quoting verified facts.
-
-**Google sign-in for the admin (optional)**
-
-1. Google Cloud Console → APIs & Services → **OAuth consent screen**: set it up (External, add your email as a test user).
-2. **Credentials → Create credentials → OAuth client ID** → Web application.
-   Under *Authorized JavaScript origins* add `http://localhost:5173`, and later your live domain (e.g. `https://yourdomain.com`).
-3. Put the client ID in `GOOGLE_CLIENT_ID` and your Gmail address in `ADMIN_EMAILS`, then restart the backend.
-   The login page now shows "Sign in with Google". Only accounts listed in `ADMIN_EMAILS` get in.
-   This method needs no client secret. If Google gives you one, don't put it anywhere in the project.
 
 **Tests and production build**
 

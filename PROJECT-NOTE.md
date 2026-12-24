@@ -44,7 +44,7 @@ Backend band ho to bhi website chalti hai: wo `shared/content.seed.json` se cont
 | Backend | Python FastAPI | API |
 | Database | MongoDB (local me SQLite) | Data save |
 | AI | Groq API, model `openai/gpt-oss-20b` (free plan) | SHIRA ke jawab |
-| Login | Username/password + Google Sign-in, JWT | Admin security |
+| Login | Username/password, JWT | Admin security |
 
 ---
 
@@ -91,8 +91,6 @@ Band karna ho to dono terminal me `Ctrl+C`.
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Admin login. Jo likhoge wahi login hoga. |
 | `JWT_SECRET` | Koi bhi lamba random text (40+ characters) |
 | `MONGODB_URI` | MongoDB Atlas ka connection string (khali = local SQLite) |
-| `GOOGLE_CLIENT_ID` | Google login ke liye (optional) |
-| `ADMIN_EMAILS` | Kaunsi Gmail IDs admin me ja sakti hain |
 | `LLM_MODEL` | SHIRA ka model, abhi `openai/gpt-oss-20b` (Groq) |
 
 `.env` badalne ke baad **backend restart** karna zaroori hai.
@@ -149,7 +147,6 @@ Detail me: `docs/DEPLOYMENT.md`
 - **"Port already in use":** server pehle se chal raha hai. Purana band karo ya seedha browser kholo.
 - **Admin login fail:** `.env` me username/password check karo, phir backend restart karo.
 - **SHIRA "offline" ya sirf facts bata rahi hai:** `.env` me `LLM_API_KEY` (Groq key) sahi hai ya nahi dekho, aur Groq console me aaj ki limit khatam to nahi hui.
-- **Google button nahi dikh raha:** `GOOGLE_CLIENT_ID` aur `ADMIN_EMAILS` dono bharo, aur site `localhost:5173` pe kholo.
 - **3D slow hai:** upar **LO** button dabao (low graphics), ya **Classic** view use karo.
 
 **Yaad rakho:** `.env` kabhi GitHub pe ya kisi ko share mat karna.

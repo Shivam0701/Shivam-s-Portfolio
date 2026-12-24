@@ -67,14 +67,19 @@ class OpenAICompatibleLLM:
 
     async def healthy(self) -> bool:
         checked, ok = self._health
-        if time.monotonic() - checked < 30:
+        # Remember a success for a minute, a failure only briefly: a host that just woke up
+        # (free tiers sleep) can be slow on its first outbound TLS handshake.
+        if time.monotonic() - checked < (60 if ok else 5):
             return ok
-        try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
-                res = await client.get(f"{self.base_url}/models", headers=self.headers)
-                ok = res.status_code == 200
-        except httpx.HTTPError:
-            ok = False
+        for attempt in range(2):
+            try:
+                async with httpx.AsyncClient(timeout=8.0) as client:
+                    res = await client.get(f"{self.base_url}/models", headers=self.headers)
+                    ok = res.status_code == 200
+            except httpx.HTTPError:
+                ok = False
+            if ok:
+                break
         self._health = (time.monotonic(), ok)
         return ok
 

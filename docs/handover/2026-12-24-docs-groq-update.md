@@ -40,3 +40,7 @@ The owner asked to check the README for wrong information before pushing to GitH
 - Deleted `docs/avatar-looks/` (5 screenshots, ~0.5 MB). They were only for choosing a look; crystal was kept, and nothing references them.
 - `.gitignore` now ignores `.claude/` (local preview config for Claude Code).
 - Kept on purpose: `looks.ts` (in use by the avatar), the optional voice files (`voice.py`, `requirements-voice.txt`, documented), and the handover notes (org policy).
+
+## Update: Render blueprint for the free plan and Groq
+- `render.yaml`: `plan: free` (was `starter`, which is paid). `LLM_BASE_URL` and `LLM_MODEL` are preset to Groq. The embedding variables are removed, since Groq has no embeddings.
+- The owner deploys the backend on Render (Blueprint) and the frontend on Vercel. After both are up, `CORS_ORIGINS` on Render must be set to the Vercel URL.

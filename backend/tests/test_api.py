@@ -17,8 +17,6 @@ os.environ.update(
     ADMIN_USERNAME="admin",
     ADMIN_PASSWORD="correct horse battery",
     ADMIN_PASSWORD_HASH="",
-    GOOGLE_CLIENT_ID="test-client.apps.googleusercontent.com",
-    ADMIN_EMAILS="Owner@Example.com",
     JWT_SECRET="test-secret-test-secret-test-secret-123",
     LLM_PROVIDER="none",
     EMBEDDING_MODEL="",
@@ -149,35 +147,11 @@ def test_resume_upload(client, token):
 
 
 def test_auth_config(client):
-    cfg = client.get("/api/admin/auth-config").json()
-    assert cfg == {"password": True, "google_client_id": "test-client.apps.googleusercontent.com", "google_missing": []}
+    assert client.get("/api/admin/auth-config").json() == {"password": True}
 
 
-def test_auth_config_reports_missing_google_keys(client, monkeypatch):
-    from app.config import get_settings
-
-    monkeypatch.setattr(get_settings(), "admin_emails", "")
-    cfg = client.get("/api/admin/auth-config").json()
-    assert cfg["google_client_id"] is None and cfg["google_missing"] == ["ADMIN_EMAILS"]
-
-
-def test_google_login_allowlist(client, monkeypatch):
-    from google.oauth2 import id_token
-
-    def fake_verify(token, request, audience):
-        assert audience == "test-client.apps.googleusercontent.com"
-        if token.startswith("bad"):
-            raise ValueError("invalid signature")
-        email = "owner@example.com" if token.startswith("owner") else "stranger@example.com"
-        return {"iss": "https://accounts.google.com", "email": email, "email_verified": True}
-
-    monkeypatch.setattr(id_token, "verify_oauth2_token", fake_verify)
-    ok = client.post("/api/admin/google", json={"credential": "owner-token-xxxxxxxxxxxxxxxx"})
-    assert ok.status_code == 200
-    me = client.get("/api/admin/me", headers={"Authorization": f"Bearer {ok.json()['token']}"}).json()
-    assert me == {"username": "owner@example.com"}
-    assert client.post("/api/admin/google", json={"credential": "stranger-token-xxxxxxxxxxxxx"}).status_code == 403
-    assert client.post("/api/admin/google", json={"credential": "bad-token-xxxxxxxxxxxxxxxxxx"}).status_code == 403
+def test_google_sign_in_is_removed(client):
+    assert client.post("/api/admin/google", json={"credential": "x" * 40}).status_code in (404, 405)
 
 
 def chat_lang(client, message: str, language: str = "auto") -> tuple[dict, str]:

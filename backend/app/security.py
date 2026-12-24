@@ -60,32 +60,6 @@ def verify_credentials(username: str, password: str) -> bool:
     return user_ok and pw_ok
 
 
-def google_login_enabled() -> bool:
-    s = get_settings()
-    return bool(s.google_client_id and s.admin_email_list)
-
-
-def verify_google_credential(credential: str) -> str | None:
-    """Verify a Google Identity Services ID token. Returns the email if it belongs to an allowed admin."""
-    s = get_settings()
-    if not google_login_enabled():
-        return None
-    from google.auth.transport import requests as google_requests
-    from google.oauth2 import id_token
-
-    try:
-        # Checks signature (Google's public keys), expiry, audience (our client ID) and issuer.
-        info = id_token.verify_oauth2_token(credential, google_requests.Request(), s.google_client_id)
-    except ValueError:
-        return None
-    if info.get("iss") not in ("accounts.google.com", "https://accounts.google.com"):
-        return None
-    email = str(info.get("email", "")).lower()
-    if not info.get("email_verified") or email not in s.admin_email_list:
-        return None
-    return email
-
-
 def create_token(username: str) -> tuple[str, datetime]:
     s = get_settings()
     exp = datetime.now(timezone.utc) + timedelta(minutes=s.jwt_expire_minutes)

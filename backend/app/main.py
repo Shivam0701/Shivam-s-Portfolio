@@ -13,7 +13,7 @@ from .ai.retrieval import ensure_index
 from .config import get_settings
 from .content import seed_if_empty
 from .routers import admin, public, shira
-from .security import google_login_enabled, password_login_enabled
+from .security import password_login_enabled
 from .store import get_store
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -30,8 +30,8 @@ async def lifespan(_: FastAPI):
     log.info("Storage: %s", store.kind)
     if settings.admin_password and not password_login_enabled():
         log.warning("ADMIN_PASSWORD is shorter than 12 characters, so password login is disabled in production.")
-    if not password_login_enabled() and not google_login_enabled():
-        log.warning("No admin sign-in configured. Set ADMIN_USERNAME/ADMIN_PASSWORD (or GOOGLE_CLIENT_ID + ADMIN_EMAILS) in .env.")
+    if not password_login_enabled():
+        log.warning("No admin sign-in configured. Set ADMIN_USERNAME and ADMIN_PASSWORD in .env.")
     yield
 
 

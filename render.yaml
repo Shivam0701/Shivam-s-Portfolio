@@ -7,7 +7,7 @@ services:
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free # free instances sleep after ~15 min idle; use starter for an always-on API
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
@@ -27,21 +27,11 @@ services:
         sync: false # 12+ characters
       - key: JWT_SECRET
         generateValue: true
-      - key: GOOGLE_CLIENT_ID
-        sync: false # optional: Google sign-in for the admin
-      - key: ADMIN_EMAILS
-        sync: false # optional: Google accounts allowed into the admin
       - key: LLM_PROVIDER
         value: openai_compatible
       - key: LLM_BASE_URL
-        sync: false # your self-hosted OpenAI-compatible endpoint, e.g. https://llm.yourdomain.com/v1
+        value: https://api.groq.com/openai/v1 # or your own OpenAI-compatible endpoint
       - key: LLM_MODEL
-        value: qwen2.5:3b-instruct
+        value: openai/gpt-oss-20b
       - key: LLM_API_KEY
-        sync: false
-      - key: EMBEDDING_MODEL
-        sync: false # e.g. nomic-embed-text (optional)
-      - key: EMBEDDING_BASE_URL
-        sync: false
-      - key: EMBEDDING_DIM
-        value: "768"
+        sync: false # Groq API key

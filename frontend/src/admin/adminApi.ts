@@ -79,9 +79,6 @@ export async function login(username: string, password: string) {
 
 export interface AuthConfig {
   password: boolean
-  google_client_id: string | null
-  /** Settings still needed for Google sign-in, e.g. ["GOOGLE_CLIENT_ID", "ADMIN_EMAILS"] */
-  google_missing?: string[]
 }
 
 export async function getAuthConfig(): Promise<AuthConfig> {
@@ -90,19 +87,7 @@ export async function getAuthConfig(): Promise<AuthConfig> {
   return (await res.json()) as AuthConfig
 }
 
-export async function loginWithGoogle(credential: string) {
-  const res = await fetch(apiUrl('/api/admin/google'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ credential }),
-  })
-  if (!res.ok) {
-    const detail = await res.json().catch(() => ({ detail: 'Google sign-in failed' }))
-    throw new ApiError(res.status, detail.detail ?? 'Google sign-in failed')
-  }
-  const { token, expires_at } = (await res.json()) as { token: string; expires_at: string }
-  setToken(token, expires_at)
-}
+
 
 export function describeError(e: unknown): string {
   if (e instanceof ApiError) {

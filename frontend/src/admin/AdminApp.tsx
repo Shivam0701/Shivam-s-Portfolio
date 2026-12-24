@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import type { PortfolioContent } from '../data/types'
 import { apiUrl } from '../lib/api'
-import { adminFetch, clearToken, describeError, getAuthConfig, getToken, login, loginWithGoogle, setUnauthorizedHandler, type AuthConfig } from './adminApi'
-import { GoogleButton } from './GoogleButton'
+import { adminFetch, clearToken, describeError, getAuthConfig, getToken, login, setUnauthorizedHandler, type AuthConfig } from './adminApi'
 import { SectionEditor } from './Editors'
 import { SPECS } from './specs'
 import './admin.css'
@@ -20,19 +19,6 @@ function Login({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     getAuthConfig().then(setConfig, (e) => setError(describeError(e)))
   }, [])
-
-  const google = async (credential: string) => {
-    setBusy(true)
-    setError('')
-    try {
-      await loginWithGoogle(credential)
-      onDone()
-    } catch (err) {
-      setError(describeError(err))
-    } finally {
-      setBusy(false)
-    }
-  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -54,23 +40,6 @@ function Login({ onDone }: { onDone: () => void }) {
       <form className="a-login__card" onSubmit={submit}>
         <p className="a-eyebrow">Portfolio admin</p>
         <h1>Sign in</h1>
-        {config?.google_client_id ? (
-          <GoogleButton clientId={config.google_client_id} onCredential={google} onError={setError} />
-        ) : (
-          config && (
-            <div className="a-google-off">
-              <button type="button" className="a-google-off__btn" disabled aria-describedby="google-off-hint">
-                <span className="a-google-off__g" aria-hidden="true">G</span> Sign in with Google
-              </button>
-              <p id="google-off-hint" className="a-hint">
-                {config.google_missing?.[0] === 'config'
-                  ? 'Google sign-in is not configured on this server.'
-                  : `Google sign-in turns on after you add ${(config.google_missing ?? ['GOOGLE_CLIENT_ID', 'ADMIN_EMAILS']).join(' and ')} to the .env file and restart the backend.`}
-              </p>
-            </div>
-          )
-        )}
-        {config?.password && <p className="a-or">or with your password</p>}
         {config?.password !== false && (
           <>
             <div className="a-field">
@@ -87,7 +56,7 @@ function Login({ onDone }: { onDone: () => void }) {
             </div>
           </>
         )}
-        {config && !config.password && !config.google_client_id && (
+        {config && !config.password && (
           <p className="a-msg a-msg--err">No sign-in method is configured. Set ADMIN_USERNAME and ADMIN_PASSWORD in the .env file and restart the backend.</p>
         )}
         {error && (

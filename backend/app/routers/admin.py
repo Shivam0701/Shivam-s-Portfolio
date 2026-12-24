@@ -5,31 +5,24 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Body, Depends, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import ValidationError
 
 from ..ai.retrieval import rebuild_index
-from ..config import get_settings
 from ..content import get_content, load_seed, save_section
 from ..schemas import SECTION_KEYS, KnowledgeDocIn, LoginRequest
 from ..security import (
     RateLimiter,
     client_ip,
     create_token,
-    google_login_enabled,
     password_login_enabled,
     require_admin,
     verify_credentials,
-    verify_google_credential,
 )
 from ..store import get_store
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 login_limiter = RateLimiter(5, 60)
 MAX_RESUME_BYTES = 5 * 1024 * 1024
-
-
-class GoogleLogin(BaseModel):
-    credential: str = Field(min_length=20, max_length=4096)
 
 
 def _session(sub: str) -> dict:
@@ -42,15 +35,8 @@ def _session(sub: str) -> dict:
 
 @router.get("/auth-config")
 def auth_config():
-    """Which sign-in methods the login page should offer. The Google client ID is public by design."""
-    s = get_settings()
-    missing = [name for name, value in (("GOOGLE_CLIENT_ID", s.google_client_id), ("ADMIN_EMAILS", s.admin_emails.strip())) if not value]
-    return {
-        "password": password_login_enabled(),
-        "google_client_id": s.google_client_id if google_login_enabled() else None,
-        # Setup hint for the login page; production only says "not configured" to avoid describing its setup.
-        "google_missing": (missing if not s.is_production else ["config"]) if missing else [],
-    }
+    """Whether the login page can offer the username/password sign-in."""
+    return {"password": password_login_enabled()}
 
 
 @router.post("/login")
@@ -60,18 +46,6 @@ def login(body: LoginRequest, request: Request):
     if not verify_credentials(body.username, body.password):
         raise HTTPException(401, "Invalid username or password")
     return _session(body.username)
-
-
-@router.post("/google")
-async def google_login(body: GoogleLogin, request: Request):
-    if not google_login_enabled():
-        raise HTTPException(404, "Google sign-in is not configured")
-    if not login_limiter.allow(client_ip(request)):
-        raise HTTPException(429, "Too many attempts. Try again in a minute.")
-    email = await run_in_threadpool(verify_google_credential, body.credential)
-    if not email:
-        raise HTTPException(403, "This Google account is not allowed to manage the site")
-    return _session(email)
 
 
 @router.get("/me")

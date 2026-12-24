@@ -119,7 +119,6 @@ The admin overview shows whether the model is reachable.
    | `CORS_ORIGINS` | `https://yourdomain.com,https://www.yourdomain.com` (plus the `*.vercel.app` URL if you use it) |
    | `TRUST_PROXY` | `true` |
    | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | your admin login (password 12+ characters) |
-   | `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS` | optional Google sign-in (see below) |
    | `JWT_SECRET` | 48+ random characters (the blueprint generates one) |
    | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | from step 2 |
    | `EMBEDDING_MODEL`, `EMBEDDING_BASE_URL`, `EMBEDDING_API_KEY` | optional |
@@ -155,8 +154,6 @@ Without these, visitors' browsers handle speech recognition and synthesis. That 
 1. Frontend: add `yourdomain.com` and `www.yourdomain.com` in Vercel → Domains, then create the DNS records Vercel shows (an A record or CNAME). HTTPS is automatic.
 2. API: add the custom domain `api.yourdomain.com` in Render → Settings, then create the CNAME it shows. HTTPS is automatic.
 3. Update `CORS_ORIGINS` on the API and `VITE_API_URL` on the frontend to the final domains, then redeploy both.
-4. Google sign-in: in Google Cloud Console → Credentials → your OAuth client, add `https://yourdomain.com` (and `https://www.yourdomain.com`)
-   to *Authorized JavaScript origins*. Publish the OAuth consent screen, or keep your Gmail address as a test user.
 
 ## 6. After the first deploy
 
@@ -169,7 +166,6 @@ Without these, visitors' browsers handle speech recognition and synthesis. That 
 
 - [ ] No `.env`, `*.db` or `*.local.txt` files are committed (`git status` before every push).
 - [ ] `ENVIRONMENT=production`, a strong `JWT_SECRET` (40+ characters) and an `ADMIN_PASSWORD` of 12+ characters, set only in the host's environment variables.
-- [ ] If Google sign-in is on, `ADMIN_EMAILS` lists only your own account(s).
 - [ ] `CORS_ORIGINS` lists only your domains.
 - [ ] The model API key (Groq or your own server's) is set only in the host's environment variables. A self-hosted Ollama is never exposed directly.
 - [ ] `VITE_*` variables contain no secrets (they are public).
