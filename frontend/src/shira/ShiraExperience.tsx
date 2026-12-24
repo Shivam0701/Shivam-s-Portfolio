@@ -451,7 +451,6 @@ export default function ShiraExperience() {
             rows={1}
             value={input}
             maxLength={600}
-            placeholder="Ask about Shivam — English ya Hinglish me…"
             aria-label="Your question for SHIRA"
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {

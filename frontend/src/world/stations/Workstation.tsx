@@ -47,8 +47,8 @@ export function Workstation({ active, hovered }: { active: boolean; hovered: boo
           let x = 52
           if (line.p) {
             ctx.fillStyle = '#e9a650'
-            ctx.fillText('shivam@nightshift', x, y)
-            x += ctx.measureText('shivam@nightshift').width
+            ctx.fillText('shivam@portfolio', x, y)
+            x += ctx.measureText('shivam@portfolio').width
             ctx.fillStyle = '#7d786f'
             ctx.fillText(':~$ ', x, y)
             x += ctx.measureText(':~$ ').width

@@ -32,3 +32,12 @@ The owner asked to remove the Google sign-in option completely. The admin now us
 
 ## Links
 - [MongoDB, Google admin sign-in, single .env](2026-12-23-mongodb-google-login-env.md): where Google sign-in was added.
+
+## Update: "Night shift" removed from visible text
+- `frontend/src/Portfolio.tsx`: the hero eyebrow now shows only the location (was "New Delhi, India · Night shift").
+- `frontend/src/world/stations/Workstation.tsx`: the terminal prompt is now `shivam@portfolio` (was `shivam@nightshift`).
+- `README.md`: the 3D world is described as a "dark server-room set".
+- Why: "Night shift" was the internal name of the design theme. Shown to visitors, it read as a claim that Shivam works night shifts, which he never stated. The owner also didn't like it. The internal theme name in `tokens.css` comments stays; visitors never see it.
+
+## Update: SHIRA chat placeholder removed
+- `frontend/src/shira/ShiraExperience.tsx`: removed the input placeholder "Ask about Shivam — English ya Hinglish me…", as the owner asked. The input keeps its `aria-label` ("Your question for SHIRA"), so screen readers still announce it.

@@ -32,7 +32,7 @@ function WorldIntro() {
   const visible = !station
   return (
     <section className={`intro${visible ? ' is-visible' : ''}`} aria-labelledby="intro-name" aria-hidden={!visible}>
-      <p className="eyebrow">{profile.location} · Night shift</p>
+      <p className="eyebrow">{profile.location}</p>
       <h1 id="intro-name" className="display intro__name">
         {profile.name}
       </h1>

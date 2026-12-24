@@ -3,7 +3,7 @@
 An explorable 3D portfolio for **Shivam Raj, Database Administrator**, with **SHIRA**, a crystal-avatar
 assistant that answers questions about Shivam's background using only verified portfolio data.
 
-- **3D world** — a dark "night shift" set: a workstation (about), a server rack (experience), a skill constellation,
+- **3D world** — a dark server-room set: a workstation (about), a server rack (experience), a skill constellation,
   project portals, an education archive, a certification wall, a resume press and a contact beacon.
 - **Classic view** — the same content as a fast, accessible single page. It is used automatically when WebGL is unavailable,
   and visitors can switch to it at any time. Low-graphics mode, reduced-motion support and touch navigation are built in.
